@@ -1,4 +1,4 @@
-// The three scenes: metadata plus where each hidden difference sits.
+// The four scenes: metadata plus where each hidden difference sits.
 // Coordinates are inside one picture panel (580 x 520). draw.js paints the
 // scene twice; the right-hand panel applies each difference by its id.
 export const PANEL = { w: 580, h: 520 };
@@ -50,6 +50,24 @@ export const LEVELS = [
       { id: 'dome-window', x: 432, y: 330, r: 28, label: 'the dome window' },
       { id: 'ringed-planet', x: 512, y: 92, r: 32, label: 'the ringed planet' },
       { id: 'mushroom-spots', x: 520, y: 468, r: 30, label: 'the mushroom spots' },
+    ],
+  },
+  {
+    id: 'winter',
+    name: 'Winter Village',
+    sub: 'Snowfall, string lights and a snowman — ten frosty changes.',
+    seconds: 240,
+    diffs: [
+      { id: 'snowman-scarf', x: 140, y: 342, r: 30, label: 'the snowman’s scarf' },
+      { id: 'cabin-window', x: 420, y: 302, r: 28, label: 'the cabin window' },
+      { id: 'pine-star', x: 520, y: 148, r: 28, label: 'the pine-top star' },
+      { id: 'chimney-smoke', x: 472, y: 188, r: 30, label: 'the chimney smoke' },
+      { id: 'sled-colour', x: 298, y: 468, r: 34, label: 'the sled' },
+      { id: 'gift-ribbon', x: 222, y: 458, r: 28, label: 'the gift ribbon' },
+      { id: 'snow-rabbit', x: 362, y: 430, r: 28, label: 'the snow rabbit' },
+      { id: 'winter-moon', x: 92, y: 82, r: 34, label: 'the winter moon' },
+      { id: 'string-light', x: 290, y: 212, r: 26, label: 'one string light' },
+      { id: 'pond-fish', x: 472, y: 470, r: 30, label: 'the fish under the ice' },
     ],
   },
 ];

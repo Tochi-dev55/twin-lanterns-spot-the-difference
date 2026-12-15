@@ -622,7 +622,216 @@ function paintGarden(c, alt, t) {
   c.fill();
 }
 
-const PAINTERS = { harbor: paintHarbor, market: paintMarket, garden: paintGarden };
+// ---- Scene 4: Winter Village -------------------------------------------
+function pine(c, x, y, s, withStar) {
+  c.fillStyle = '#4a3220';
+  c.fillRect(x - 5 * s, y - 26 * s, 10 * s, 26 * s);
+  for (let i = 0; i < 3; i++) {
+    const w = (58 - i * 13) * s;
+    const top = y - (118 - i * 34) * s;
+    tri(c, x - w / 2, top + 52 * s, x + w / 2, top + 52 * s, x, top, '#1d5c46');
+    tri(c, x - w / 4, top + 26 * s, x + w / 4, top + 26 * s, x, top, 'rgba(255,255,255,.75)');
+  }
+  for (const [dx, dy, col] of [[-16, -52, '#d64541'], [14, -70, '#f2b33d'], [-8, -92, '#8fd0f2'], [18, -38, '#e8a2c0']]) {
+    circ(c, x + dx * s, y + dy * s, 4.6 * s, col);
+  }
+  if (withStar) star(c, x, y - 126 * s, 13 * s, '#ffd23d');
+}
+function paintWinter(c, alt, t) {
+  sky(c, '#27335e', '#7a86b8');
+  // moon (difference: full becomes crescent)
+  circ(c, 92, 82, 30, '#f6e7b8');
+  if (alt) circ(c, 108, 72, 26, '#2c3866');
+  circ(c, 82, 74, 5, 'rgba(200,180,140,.5)');
+  circ(c, 102, 94, 4, 'rgba(200,180,140,.45)');
+  for (const [x, y] of [[190, 60], [300, 96], [410, 52], [540, 80], [240, 150], [60, 180]]) {
+    circ(c, x, y, 2.2, 'rgba(255,246,214,.85)');
+  }
+  // falling snow
+  c.fillStyle = 'rgba(255,255,255,.85)';
+  for (let i = 0; i < 46; i++) {
+    const x = (i * 97 + Math.floor(t / 28) * (1 + (i % 3))) % 580;
+    const y = (i * 61 + Math.floor(t / 16)) % 520;
+    c.beginPath();
+    c.arc(x, y, 1.6 + (i % 3), 0, Math.PI * 2);
+    c.fill();
+  }
+  // snowy hills and ground
+  c.fillStyle = '#dfe9f7';
+  c.beginPath();
+  c.moveTo(0, 392);
+  c.quadraticCurveTo(170, 340, 340, 384);
+  c.quadraticCurveTo(470, 348, 580, 388);
+  c.lineTo(580, 520);
+  c.lineTo(0, 520);
+  c.fill();
+  c.fillStyle = '#eef4fc';
+  c.fillRect(0, 452, 580, 68);
+  // cabin
+  c.fillStyle = '#8c5a36';
+  c.fillRect(356, 286, 140, 108);
+  c.fillStyle = 'rgba(0,0,0,.18)';
+  for (let y = 302; y < 394; y += 18) c.fillRect(356, y, 140, 3);
+  tri(c, 340, 292, 512, 292, 426, 216, '#6e3b2e');
+  tri(c, 340, 292, 512, 292, 426, 216, 'rgba(255,255,255,.0)');
+  c.beginPath();
+  c.moveTo(352, 284);
+  c.lineTo(500, 284);
+  c.lineTo(426, 216);
+  c.closePath();
+  c.fillStyle = 'rgba(255,255,255,.85)';
+  c.fill();
+  c.fillStyle = '#5f4630';
+  c.fillRect(458, 218, 26, 48);
+  // chimney smoke (difference: the curls are gone)
+  if (!alt) {
+    for (const [dx, dy, r] of [[0, 0, 11], [14, -24, 14], [34, -48, 17]]) {
+      circ(c, 472 + dx, 200 + dy, r, 'rgba(240,244,252,.75)');
+    }
+  }
+  // cabin window (difference: lit or dark) and door
+  rr(c, 404, 286, 34, 34, 5);
+  c.fillStyle = alt ? '#24304f' : '#ffd98a';
+  c.fill();
+  c.strokeStyle = '#5f3f22';
+  c.lineWidth = 3;
+  c.stroke();
+  line(c, 421, 286, 421, 320, '#5f3f22', 2.4);
+  line(c, 404, 303, 438, 303, '#5f3f22', 2.4);
+  rr(c, 452, 326, 34, 68, 14);
+  c.fillStyle = '#4a3220';
+  c.fill();
+  circ(c, 478, 362, 3.4, '#ffd98a');
+  // wreath on the door
+  c.beginPath();
+  c.arc(469, 344, 11, 0, Math.PI * 2);
+  c.strokeStyle = '#1d5c46';
+  c.lineWidth = 6;
+  c.stroke();
+  circ(c, 469, 333, 3.4, '#d64541');
+  // pines (difference: the tall pine loses its star)
+  pine(c, 520, 292, 1.15, !alt);
+  pine(c, 56, 360, 0.95, false);
+  pine(c, 262, 330, 0.72, false);
+  // string lights between cabin and pine (difference: one bulb colour)
+  c.beginPath();
+  c.moveTo(196, 196);
+  c.quadraticCurveTo(290, 246, 384, 196);
+  c.strokeStyle = 'rgba(30,26,48,.85)';
+  c.lineWidth = 2.2;
+  c.stroke();
+  const bulbCols = ['#d64541', '#f2b33d', '#37e08b', '#8fd0f2', '#e8a2c0', '#f2b33d', '#d64541'];
+  for (let i = 0; i < 7; i++) {
+    const u = (i + 0.5) / 7;
+    const x = 196 + u * 188;
+    const y = 196 + Math.sin(u * Math.PI) * 34 + 6;
+    const isDiff = i === 3;
+    circ(c, x, y, 10, isDiff && alt ? 'rgba(255,120,200,.5)' : 'rgba(255,220,150,.45)');
+    circ(c, x, y, 5.4, isDiff && alt ? '#ff78c8' : bulbCols[i]);
+  }
+  // snowman (difference: scarf colour)
+  circ(c, 140, 428, 42, '#ffffff');
+  circ(c, 140, 368, 30, '#ffffff');
+  circ(c, 140, 322, 21, '#ffffff');
+  circ(c, 133, 318, 2.8, '#241d33');
+  circ(c, 148, 318, 2.8, '#241d33');
+  tri(c, 140, 324, 168, 329, 140, 333, '#f28c28');
+  c.beginPath();
+  c.arc(140, 330, 10, Math.PI * 0.25, Math.PI * 0.75);
+  c.strokeStyle = '#7a86b8';
+  c.lineWidth = 2.2;
+  c.stroke();
+  rr(c, 116, 288, 48, 10, 4);
+  c.fillStyle = '#33304f';
+  c.fill();
+  rr(c, 124, 258, 32, 32, 5);
+  c.fillStyle = '#33304f';
+  c.fill();
+  rr(c, 124, 280, 32, 8, 3);
+  c.fillStyle = '#d64541';
+  c.fill();
+  // scarf
+  rr(c, 116, 336, 48, 14, 7);
+  c.fillStyle = alt ? '#2e8c7a' : '#d64541';
+  c.fill();
+  rr(c, 150, 346, 13, 34, 5);
+  c.fillStyle = alt ? '#2e8c7a' : '#d64541';
+  c.fill();
+  line(c, 104, 372, 66, 338, '#6e4a2f', 5);
+  line(c, 176, 372, 216, 344, '#6e4a2f', 5);
+  circ(c, 140, 378, 4, '#33304f');
+  circ(c, 140, 398, 4, '#33304f');
+  // gift box (difference: ribbon colour)
+  rr(c, 196, 446, 52, 40, 5);
+  c.fillStyle = '#7a4fd0';
+  c.fill();
+  rr(c, 192, 436, 60, 14, 5);
+  c.fillStyle = '#5f3aa8';
+  c.fill();
+  c.fillStyle = alt ? '#37e08b' : '#ffd23d';
+  c.fillRect(216, 436, 12, 50);
+  circ(c, 214, 430, 8, alt ? '#37e08b' : '#ffd23d');
+  circ(c, 232, 430, 8, alt ? '#37e08b' : '#ffd23d');
+  // sled (difference: its colour)
+  c.beginPath();
+  c.moveTo(252, 482);
+  c.quadraticCurveTo(344, 482, 352, 458);
+  c.strokeStyle = '#8a93a8';
+  c.lineWidth = 5;
+  c.stroke();
+  rr(c, 258, 452, 82, 13, 6);
+  c.fillStyle = alt ? '#2e8c7a' : '#d64541';
+  c.fill();
+  for (const x of [270, 300, 328]) line(c, x, 465, x, 480, '#6e4a2f', 5);
+  line(c, 340, 458, 378, 438, '#a97c50', 3);
+  // snow rabbit (difference: present only on the left)
+  if (!alt) {
+    c.beginPath();
+    c.ellipse(362, 440, 20, 13, 0, 0, Math.PI * 2);
+    c.fillStyle = '#ffffff';
+    c.fill();
+    circ(c, 380, 430, 10, '#ffffff');
+    c.beginPath();
+    c.ellipse(376, 408, 4.6, 15, -0.25, 0, Math.PI * 2);
+    c.fillStyle = '#ffffff';
+    c.fill();
+    c.beginPath();
+    c.ellipse(386, 408, 4.6, 15, 0.25, 0, Math.PI * 2);
+    c.fill();
+    circ(c, 383, 429, 2.2, '#241d33');
+    circ(c, 389, 434, 2.4, '#e8a2c0');
+    circ(c, 344, 434, 7, '#ffffff');
+  }
+  // frozen pond with a fish under the ice (difference: fish gone)
+  c.beginPath();
+  c.ellipse(472, 478, 82, 24, 0, 0, Math.PI * 2);
+  c.fillStyle = '#b8dcf2';
+  c.fill();
+  c.beginPath();
+  c.ellipse(472, 478, 82, 24, 0, 0, Math.PI * 2);
+  c.strokeStyle = 'rgba(255,255,255,.9)';
+  c.lineWidth = 3;
+  c.stroke();
+  line(c, 420, 466, 462, 478, 'rgba(255,255,255,.75)', 2);
+  line(c, 462, 478, 520, 468, 'rgba(255,255,255,.6)', 2);
+  if (!alt) {
+    c.beginPath();
+    c.ellipse(472, 480, 17, 7, 0, 0, Math.PI * 2);
+    c.fillStyle = 'rgba(242,140,40,.85)';
+    c.fill();
+    tri(c, 488, 480, 500, 472, 500, 488, 'rgba(242,140,40,.85)');
+    circ(c, 463, 478, 2.2, '#241d33');
+  }
+  // footprints in the snow
+  c.fillStyle = 'rgba(160,180,215,.65)';
+  for (let i = 0; i < 6; i++) {
+    c.beginPath();
+    c.ellipse(60 + i * 30, 492 + (i % 2) * 10, 7, 4, 0.4, 0, Math.PI * 2);
+    c.fill();
+  }
+}
+
+const PAINTERS = { harbor: paintHarbor, market: paintMarket, garden: paintGarden, winter: paintWinter };
 
 export function paintScene(c, level, alt, t) {
   c.save();

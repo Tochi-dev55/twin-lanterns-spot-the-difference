@@ -156,8 +156,8 @@ canvas.addEventListener('pointerdown', (event) => {
   if (state.screen === 'title') {
     // level cards
     for (let i = 0; i < LEVELS.length; i++) {
-      const cx = 190 + i * 330;
-      if (p.x > cx && p.x < cx + 280 && p.y > 430 && p.y < 560) {
+      const cx = 70 + i * 300;
+      if (p.x > cx && p.x < cx + 270 && p.y > 430 && p.y < 560) {
         playClick();
         startLevel(i, false);
         return;
@@ -183,7 +183,7 @@ window.addEventListener('keydown', (event) => {
   const key = event.key.toLowerCase();
   if (key === 'm') { state.muted = toggleMute(); say(state.muted ? 'Sound off.' : 'Sound on.'); return; }
   if (state.screen === 'title') {
-    if (['1', '2', '3'].includes(key)) startLevel(Number(key) - 1, false);
+    if (['1', '2', '3', '4'].includes(key)) startLevel(Number(key) - 1, false);
     else if (key === 'enter' || key === ' ') startLevel(0, false);
     return;
   }
@@ -385,19 +385,19 @@ function drawTitle() {
   text('Two pictures, near enough twins. Spot every difference hiding between them.', 640, 182, 23, '#e9e2fb');
   text('Click in either picture · wrong clicks cost 5 seconds · H for a hint', 640, 218, 19, '#a99bd0');
   LEVELS.forEach((lv, i) => {
-    const cx = 190 + i * 330;
+    const cx = 70 + i * 300;
     ctx.beginPath();
-    ctx.roundRect(cx, 430, 280, 130, 18);
+    ctx.roundRect(cx, 430, 270, 130, 18);
     ctx.fillStyle = 'rgba(36,27,63,.92)';
     ctx.fill();
     ctx.strokeStyle = 'rgba(255,217,138,.6)';
     ctx.lineWidth = 2;
     ctx.stroke();
-    text(`${i + 1}. ${lv.name}`, cx + 140, 468, 23, '#fdf6e3', 'center', 'bold');
-    text(`${lv.diffs.length} differences · ${Math.floor(lv.seconds / 60)}:${String(lv.seconds % 60).padStart(2, '0')}`, cx + 140, 502, 18, '#ffd98a');
-    text(lv.sub.split('—')[0].trim(), cx + 140, 532, 15, '#a99bd0');
+    text(`${i + 1}. ${lv.name}`, cx + 135, 468, 23, '#fdf6e3', 'center', 'bold');
+    text(`${lv.diffs.length} differences · ${Math.floor(lv.seconds / 60)}:${String(lv.seconds % 60).padStart(2, '0')}`, cx + 135, 502, 18, '#ffd98a');
+    text(lv.sub.split('—')[0].trim(), cx + 135, 532, 15, '#a99bd0');
   });
-  text('Click a scene, or press 1–3', 640, 606, 20, '#9be7c4', 'center', 'bold');
+  text('Click a scene, or press 1–4', 640, 606, 20, '#9be7c4', 'center', 'bold');
 }
 function draw(now) {
   const bg = ctx.createLinearGradient(0, 0, 0, H);
@@ -434,8 +434,8 @@ function draw(now) {
       `Score ${state.score}`,
     ], 'Click or press Enter to try this scene again');
   } else if (state.screen === 'complete') {
-    overlay('All three scenes clear! 🏆', [
-      'Harbor, market and night garden — every twin unmasked.',
+    overlay('All four scenes clear! 🏆', [
+      'Harbor, market, night garden and winter village — every twin unmasked.',
       `Final score ${state.score}`,
     ], 'Click to return to the title');
   }
@@ -463,6 +463,12 @@ function stageShot(name) {
     state.timeLeft = 164;
     for (const d of level().diffs.slice(0, 5)) state.found.add(d.id);
     say('Found: the owl’s eyes. +175 — 4 to go.', 60000);
+  } else if (name === 'winter') {
+    startLevel(3, false);
+    state.score = 1640;
+    state.timeLeft = 191;
+    for (const d of level().diffs.slice(0, 6)) state.found.add(d.id);
+    say('Found: the snowman’s scarf. +200 — 4 to go.', 60000);
   } else if (name === 'end') {
     startLevel(0, false);
     state.score = 1425;

@@ -3,8 +3,8 @@
 An original spot-the-difference game for the make.fun bounty
 "Make the best spot the difference game".
 
-Three hand-drawn canvas scenes — a harbor at dusk, a morning market, and a
-night garden observatory — each shown as a pair of near-identical pictures.
+Four hand-drawn canvas scenes — a harbor at dusk, a morning market, a
+night garden observatory, and a winter village — each shown as a pair of near-identical pictures.
 Click a difference in either picture to ring it in both. Wrong clicks cost
 five seconds, hints ring one hiding difference, and every scene is against
 the clock. Keyboard play: arrows move the marker, Enter marks, Tab switches
