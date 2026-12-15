@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #141021; height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; min-height: 100vh; font-family: Georgia, 'Times New Roman', serif; }
+  #wrap { width: min(1280px, 100vw); }
+  canvas { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 24px 70px rgba(0,0,0,.55); cursor: crosshair; background: #1d1633; }
+  #bar { color: #cfc4ea; text-align: center; padding: 10px 8px 14px; font-size: 15px; letter-spacing: .02em; }
+  #bar b { color: #ffd98a; font-weight: 600; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720" aria-label="Twin Lanterns spot the difference game"></canvas>
+  <div id="bar">Click a difference in <b>either picture</b> &nbsp;·&nbsp; <b>H</b> hint &nbsp;·&nbsp; <b>←↑↓→</b> move marker, <b>Enter</b> mark &nbsp;·&nbsp; <b>R</b> restart &nbsp;·&nbsp; <b>M</b> mute</div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
